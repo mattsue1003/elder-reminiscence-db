@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>長者懷舊資料庫｜團康・童玩・影片・廣告・音樂・電影</title>
+<meta name="description" content="給居服員、照服員與家屬的懷舊素材庫：165 支影片分成團康、童玩、影片、廣告、音樂、電影六類，每支都附一句可以直接問長輩的話。">
+<style>
+:root{--paper:#f5efe2;--card:#fffaf0;--ink:#2b2622;--mute:#6f655a;--line:#d9cdb8;--red:#a23b2c;--blue:#2c4a66;--gold:#b88a2e}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;line-height:1.6;
+ background-image:radial-gradient(rgba(120,95,60,.07) 1px,transparent 1px);background-size:7px 7px}
+h1,h2,h3{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;margin:0;letter-spacing:.02em}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:38px 0 22px;border-bottom:3px double var(--line)}
+.kicker{display:inline-block;border:1.5px solid var(--red);color:var(--red);padding:2px 12px;font-size:.85rem;letter-spacing:.2em;margin-bottom:12px}
+h1{font-size:2.5rem;line-height:1.25}
+.lead{font-size:1.15rem;color:var(--mute);max-width:46em;margin:10px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 6px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.how b{display:block;color:var(--red);font-size:1.1rem}
+.help{margin:14px 0 0;padding:14px 18px;background:#efe6d2;border-left:5px solid var(--gold);border-radius:6px;font-size:1.05rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,239,226,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:inherit;font-size:1.1rem;font-weight:700;padding:9px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tab small{font-weight:400;color:var(--mute);margin-left:6px}
+.tab.on{background:var(--ink);color:var(--paper)}.tab.on small{color:#d8cdb9}
+.bar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.bar input{font:inherit;font-size:1.05rem;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-width:240px;flex:1}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:26px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.box h2{font-size:1.7rem;margin-bottom:6px}
+.box h3{font-size:1.15rem;color:var(--red);margin:10px 0 4px}
+.box ol{margin:0;padding-left:1.3em}.box li{margin:3px 0}
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.site{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--blue);border-radius:10px;padding:10px 12px}
+.site b{color:var(--blue);display:block}.site span{font-size:.9rem;color:var(--mute)}
+.site:hover{background:#eef3f8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{font:inherit;font-size:.95rem;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.count{color:var(--mute);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:10px 0 50px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0;box-shadow:0 2px 0 rgba(60,45,25,.08)}
+.v:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(60,45,25,.16)}
+.th{position:relative;aspect-ratio:16/9;background:#3a332c}
+.th img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18)}
+.th i{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-style:normal;font-size:.8rem;padding:1px 7px;border-radius:4px}
+.th u{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;text-decoration:none;font-size:.8rem;padding:1px 9px;border-radius:4px}
+.vb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vb b{font-size:1.1rem;line-height:1.4}
+.vb q{quotes:"「" "」";color:var(--blue);font-size:1rem}
+.vb em{font-style:normal;font-size:.82rem;color:var(--mute);margin-top:auto}
+dialog{border:0;border-radius:14px;padding:0;width:min(960px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(30,24,18,.72)}
+.pl{aspect-ratio:16/9;background:#000}.pl iframe{width:100%;height:100%;border:0;display:block}
+.pl .ext{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:14px;text-align:center;padding:20px;background-size:cover;background-position:center}
+.md{padding:16px 22px 20px}
+.md h2{font-size:1.5rem}
+.ask{font-size:1.35rem;color:var(--blue);font-weight:700;margin:10px 0;padding:10px 14px;background:#eef3f8;border-radius:8px}
+.md ol{margin:6px 0 0;padding-left:1.3em;color:var(--mute)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+footer{border-top:3px double var(--line);padding:22px 0 40px;color:var(--mute);font-size:.92rem}
+@media(max-width:760px){html{font-size:16px}h1{font-size:1.9rem}.how,.intro{grid-template-columns:1fr}.sites{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">給居服員・照服員・家屬</span>
+  <h1>長者懷舊資料庫</h1>
+  <p class="lead">團康、童玩、影片、廣告、音樂、電影六大類，<span id="total"></span> 支影片。每一支都附一句可以直接問長輩的話，打開就能用。</p>
+  <div class="how">
+    <div><b>一　選類別</b>想帶活動選團康、童玩；想聊天選影片、廣告、音樂、電影。</div>
+    <div><b>二　播一小段</b>點卡片就播放。播一兩分鐘就暫停，不用看完。</div>
+    <div><b>三　問那一句</b>照卡片上的話問，長輩有反應就順著聊下去。</div>
+  </div>
+  <p class="help"><b>有什麼幫助：</b>熟悉的畫面和聲音讓長輩不用「想起來」就有話說；照顧的人不用自己找素材、想問題，五分鐘就能開始一段懷舊對話。</p>
+</header>
+</div>
+<nav><div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="bar"><input id="kw" type="search" placeholder="搜尋：沙包、火車、綠油精、鄧麗君……" aria-label="搜尋"></div>
+</div></nav>
+<main class="wrap">
+  <section class="intro" id="intro"></section>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">
+  <p>影片皆為 YouTube 上各頻道公開的內容，本頁只做整理與連結，版權屬原頻道所有；若影片下架或無法播放，請按「到 YouTube 看」。年代與提問僅供引導，請以長輩自己的經驗為準。</p>
+  <p>整理：鍾孟修 職能治療師｜愛迪樂居家職能治療所</p>
+</div></footer>
+<dialog id="dlg"><div class="pl" id="pl"></div><div class="md" id="md"></div></dialog>
+<script>
+/*DATA*/
+const $=s=>document.querySelector(s);let cat=CATS[0].k,tag='',kw='';
+const fmt=d=>Math.floor(d/60)+':'+String(d%60).padStart(2,'0');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#total').textContent=V.length;
+function tabs(){$('#tabs').innerHTML=CATS.map(c=>`<button class="tab${c.k==cat&&!kw?' on':''}" data-k="${c.k}">${c.n}<small>${V.filter(v=>v.c==c.k).length}</small></button>`).join('')}
+function intro(){const c=CATS.find(c=>c.k==cat);if(kw){$('#intro').innerHTML='';return}
+ $('#intro').innerHTML=`<div class="box"><h2>${c.n}</h2><div style="color:var(--mute)">${c.s}</div><h3>為什麼用</h3><div>${c.why}</div><h3>怎麼帶</h3><ol>${c.how.map(h=>`<li>${h}</li>`).join('')}</ol></div>
+ <div class="box"><h3 style="margin-top:0">現成的互動教案（點了就開）</h3><div class="sites">${c.sites.map(s=>`<a class="site" target="_blank" rel="noopener" href="${B+s[1]}/"><b>${s[0]}</b><span>${s[2]}</span></a>`).join('')}</div></div>`}
+function list(){let L=kw?V.filter(v=>(v.t+v.tag+v.q+v.ch).toLowerCase().includes(kw)):V.filter(v=>v.c==cat);
+ const tags=[...new Set(L.map(v=>v.tag))];
+ $('#chips').innerHTML=tags.length>1?`<button class="chip${tag?'':' on'}" data-t="">全部</button>`+tags.map(t=>`<button class="chip${t==tag?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join(''):'';
+ if(tag)L=L.filter(v=>v.tag==tag);
+ $('#count').textContent=(kw?`搜尋「${kw}」：`:'')+`共 ${L.length} 支`;
+ $('#grid').innerHTML=L.map(v=>`<button class="v" data-id="${v.id}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><u>${esc(v.tag)}</u><i>${fmt(v.d)}</i></div><div class="vb"><b>${esc(v.t)}</b><q>${esc(v.q)}</q><em>${esc(v.ch)}${v.e?'':'｜到 YouTube 看'}</em></div></button>`).join('')||'<p>找不到，換個關鍵字試試。</p>'}
+function draw(){tabs();intro();list()}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.k;tag='';kw='';$('#kw').value='';draw();window.scrollTo({top:$('nav').offsetTop,behavior:'smooth'})};
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tag=b.dataset.t;list()};
+$('#kw').oninput=e=>{kw=e.target.value.trim().toLowerCase();tag='';draw()};
+$('#grid').onclick=e=>{const b=e.target.closest('.v');if(!b)return;const v=V.find(x=>x.id==b.dataset.id),c=CATS.find(c=>c.k==v.c),u='https://www.youtube.com/watch?v='+v.id;
+ $('#pl').innerHTML=v.e?`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+  :`<div class="ext" style="background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><div style="font-size:1.2rem">這支影片的頻道不開放在其他網頁播放</div><a class="btn" target="_blank" rel="noopener" href="${u}">到 YouTube 看</a></div>`;
+ $('#md').innerHTML=`<h2>${esc(v.t)}</h2><div style="color:var(--mute);font-size:.9rem">${esc(c.n)}・${esc(v.tag)}・${fmt(v.d)}${v.ch?'・'+esc(v.ch):''}</div><div class="ask">問一句：「${esc(v.q)}」</div><ol>${c.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ <div class="act"><a class="btn" target="_blank" rel="noopener" href="${u}">到 YouTube 看</a><button class="btn g" id="x">關閉</button></div>`;
+ $('#dlg').showModal();$('#x').onclick=()=>$('#dlg').close()};
+$('#dlg').addEventListener('close',()=>$('#pl').innerHTML='');
+$('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
+draw();
+</script>
+</body>
+</html>
