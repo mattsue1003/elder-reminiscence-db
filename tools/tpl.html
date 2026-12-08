@@ -112,7 +112,7 @@ function list(){let L=kw?V.filter(v=>(v.t+v.tag+v.q+v.ch).toLowerCase().includes
  $('#chips').innerHTML=tags.length>1?`<button class="chip${tag?'':' on'}" data-t="">全部</button>`+tags.map(t=>`<button class="chip${t==tag?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join(''):'';
  if(tag)L=L.filter(v=>v.tag==tag);
  $('#count').textContent=(kw?`搜尋「${kw}」：`:'')+`共 ${L.length} 支`;
- $('#grid').innerHTML=L.map(v=>`<button class="v" data-id="${v.id}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><u>${esc(v.tag)}</u><i>${fmt(v.d)}</i></div><div class="vb"><b>${esc(v.t)}</b><q>${esc(v.q)}</q><em>${esc(v.ch)}${v.e?'':'｜到 YouTube 看'}</em></div></button>`).join('')||'<p>找不到，換個關鍵字試試。</p>'}
+ $('#grid').innerHTML=L.map(v=>`<button class="v" data-id="${v.id}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><u>${esc(v.tag)}</u><i>${fmt(v.d)}</i></div><div class="vb"><b>${esc(v.t)}</b>${v.q.includes("「")?`<q style="quotes:none">${esc(v.q)}</q>`:`<q>${esc(v.q)}</q>`}<em>${esc(v.ch)}${v.e?'':'｜到 YouTube 看'}</em></div></button>`).join('')||'<p>找不到，換個關鍵字試試。</p>'}
 function draw(){tabs();intro();list()}
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.k;tag='';kw='';$('#kw').value='';draw();window.scrollTo({top:$('nav').offsetTop,behavior:'smooth'})};
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tag=b.dataset.t;list()};
@@ -120,7 +120,7 @@ $('#kw').oninput=e=>{kw=e.target.value.trim().toLowerCase();tag='';draw()};
 $('#grid').onclick=e=>{const b=e.target.closest('.v');if(!b)return;const v=V.find(x=>x.id==b.dataset.id),c=CATS.find(c=>c.k==v.c),u='https://www.youtube.com/watch?v='+v.id;
  $('#pl').innerHTML=v.e?`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
   :`<div class="ext" style="background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><div style="font-size:1.2rem">這支影片的頻道不開放在其他網頁播放</div><a class="btn" target="_blank" rel="noopener" href="${u}">到 YouTube 看</a></div>`;
- $('#md').innerHTML=`<h2>${esc(v.t)}</h2><div style="color:var(--mute);font-size:.9rem">${esc(c.n)}・${esc(v.tag)}・${fmt(v.d)}${v.ch?'・'+esc(v.ch):''}</div><div class="ask">問一句：「${esc(v.q)}」</div><ol>${c.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ $('#md').innerHTML=`<h2>${esc(v.t)}</h2><div style="color:var(--mute);font-size:.9rem">${esc(c.n)}・${esc(v.tag)}・${fmt(v.d)}${v.ch?'・'+esc(v.ch):''}</div><div class="ask">問一句：${v.q.includes("「")?esc(v.q):"「"+esc(v.q)+"」"}</div><ol>${c.how.map(h=>`<li>${h}</li>`).join('')}</ol>
  <div class="act"><a class="btn" target="_blank" rel="noopener" href="${u}">到 YouTube 看</a><button class="btn g" id="x">關閉</button></div>`;
  $('#dlg').showModal();$('#x').onclick=()=>$('#dlg').close()};
 $('#dlg').addEventListener('close',()=>$('#pl').innerHTML='');
